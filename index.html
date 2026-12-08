@@ -7,14 +7,14 @@
 <meta name="claude:search" content="Página de vendas do curso Claude Master IA, de Leonardo Petuco. A pessoa lê o método em 4 níveis para colocar o Claude no trabalho repetido do negócio e vai ao checkout. Fundo escuro, verde neon, tudo centralizado, mobile first. Landing page, página de oferta.">
 
 <meta name="description" content="Coloque o Claude para fazer o trabalho repetido do seu negócio. Método em 4 níveis, com o que roda todo dia na RIVAL. Acesso por 1 ano, garantia de 7 dias.">
-<link rel="preload" href="assets/fonts/1ab1ad5590.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/85f3b60b79.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/f00cccc40e.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face {
   font-family: 'Inter';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(assets/fonts/1ab1ad5590.woff2) format('woff2');
+  src: url(assets/fonts/85f3b60b79.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -22,7 +22,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(assets/fonts/1ab1ad5590.woff2) format('woff2');
+  src: url(assets/fonts/85f3b60b79.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -30,7 +30,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url(assets/fonts/1ab1ad5590.woff2) format('woff2');
+  src: url(assets/fonts/85f3b60b79.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -38,7 +38,7 @@
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url(assets/fonts/1ab1ad5590.woff2) format('woff2');
+  src: url(assets/fonts/85f3b60b79.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -266,9 +266,9 @@ s.mini:after{height:2px;animation-delay:1s}
 .js .bx:before,.js .bx:after{content:"";position:absolute;border-radius:inherit;z-index:-1;pointer-events:none}
 .js .bx:before{inset:calc(-1*var(--bw,1px));padding:var(--bw,1px);background:conic-gradient(from 210deg,color-mix(in srgb,var(--g) calc((1 - var(--f,0))*100%),var(--bxc,transparent)) calc(var(--b,0)*1turn),transparent 0);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .js .bx:after{inset:0;background:var(--bxbg);-webkit-mask:linear-gradient(180deg,#000 calc(var(--f,0)*140% - 40%),transparent calc(var(--f,0)*140%));mask:linear-gradient(180deg,#000 calc(var(--f,0)*140% - 40%),transparent calc(var(--f,0)*140%))}
-/* texto digitado letra a letra, com cursor verde */
-.js .ch{visibility:hidden}.js .ch.v{visibility:visible}
-.js .ch.cur{box-shadow:2px 0 0 var(--g)}
+/* texto surge palavra a palavra saindo de um desfoque */
+.js .ch{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.3em);transition:opacity .55s ease-out,filter .55s ease-out,transform .55s cubic-bezier(.2,.8,.2,1);will-change:opacity,filter}
+.js .ch.v{opacity:1;filter:blur(0);transform:none}
 .js .check li:before,.js .eyebrow:before{transform:scale(var(--t,1));transition:transform .25s}
 .cnt{font-variant-numeric:tabular-nums}
 .price .num b .cts{font-style:normal;font-size:.36em;letter-spacing:-.03em;vertical-align:1.3em;margin-left:2px}
@@ -698,24 +698,24 @@ const TY='main h1,main h2,main h3,main p,main li,main summary,main small,main fi
 const BX='.card,.price,.math .row,.stack .row,.stack .ico,.day .it,.phone,.nt,.lv,.lv li,.kpis>div,.msg,.seal,.handle';
 const RV='main .btn,.photo,.mq,.num';
 const SKIP='.mq,.btn,.num,.stepper,.cap,header,.bar,.tab b,.tab small';
-// troca o texto por letras soltas (tag própria x-c: nenhuma regra de span pega nelas) (o espaço de cada uma fica reservado: nada pula de lugar)
+// troca o texto por palavras soltas (tag própria x-c: nenhuma regra de span pega nelas) (o espaço de cada uma fica reservado: nada pula de lugar)
 const typeify=el=>{const u=[];const walk=n=>{for(const c of [...n.childNodes]){
   if(c.nodeType===3){const v=c.nodeValue;if(!v.trim())continue;const f=document.createDocumentFragment();let sp='';
-    for(const ch of v){if(/\s/.test(ch)){sp+=ch;continue}if(sp){f.append(sp);sp=''}const x=document.createElement('x-c');x.className='ch';x.textContent=ch;f.append(x);u.push(x)}
+    for(const w of v.split(/(\s+)/)){if(!w)continue;if(/^\s/.test(w)){sp+=w;continue}if(sp){f.append(sp);sp=''}const x=document.createElement('x-c');x.className='ch';x.textContent=w;f.append(x);u.push(x)}
     if(sp)f.append(sp);
     // em flex/grid cada letra viraria um item: embrulha o trecho num span só
     if(/flex|grid/.test(getComputedStyle(n).display)){const w=document.createElement('x-c');w.append(f);c.replaceWith(w)}else c.replaceWith(f)}
   else if(c.nodeType===1){if(c.classList.contains('cnt')){c.classList.add('ch');u.push(c)}else if(!c.matches('script,svg,img'))walk(c)}}};walk(el);return u};
 const typeTo=(e,t)=>{const n=Math.round(t*e.u.length);if(n===e.n)return;const a=Math.min(n,e.n<0?0:e.n),b=Math.max(n,e.n<0?e.u.length:e.n);
-  for(let i=a;i<b;i++)e.u[i].classList.toggle('v',i<n);if(e.c)e.c.classList.remove('cur');e.c=n>0&&n<e.u.length?e.u[n-1]:null;if(e.c)e.c.classList.add('cur');e.n=n};
+  for(let i=a;i<b;i++)e.u[i].classList.toggle('v',i<n);e.n=n};
 const fmt=(c,v)=>c.time?String(Math.floor(v/60)).padStart(2,'0')+':'+String(Math.round(v%60)).padStart(2,'0'):v.toLocaleString('pt-BR',{minimumFractionDigits:c.d,maximumFractionDigits:c.d});
 const E=[];let END=0;
 // de onde vem o progresso: dentro das cenas presas, do passo; no topo, do relógio de entrada; no resto, da posição na tela
 const driver=(el,k)=>{const st=el.closest('.stage');
   if(st){let o;return()=>{if(!o){const ow=el.closest('.sub')||el.closest('.lv,.scr,.tab');o=ow&&st.contains(ow)?ow:st}return o._t??0}}
   // no fim da página não há mais rolagem: os últimos 300px completam o que está na tela
-  const pos=()=>{const top=el.getBoundingClientRect().top,t=cl((innerHeight*.98-k*innerHeight*.05-top)/(innerHeight*.38));return top<innerHeight?Math.max(t,END):t};
-  if(el.closest('.hero')){const d=el.getBoundingClientRect().top-el.closest('.hero').getBoundingClientRect().top;return now=>Math.min(pos(),cl((now-t0-100-d*2)/700))}
+  const pos=()=>{const top=el.getBoundingClientRect().top,t=cl((innerHeight*1.08-k*innerHeight*.02-top)/(innerHeight*.22));return top<innerHeight?Math.max(t,END):t};
+  if(el.closest('.hero')){const d=el.getBoundingClientRect().top-el.closest('.hero').getBoundingClientRect().top;return now=>Math.max(pos(),cl((now-t0-d*.8)/550))}
   return pos};
 const kOf=el=>Math.min([...el.parentElement.children].indexOf(el),5);
 if(!RM){
@@ -726,7 +726,7 @@ if(!RM){
     el.classList.add('bx');if(!el.closest('.stage'))el.classList.add(el.matches('.phone')?(el.matches('.bad')?'fl':'fr'):'bxm');
     E.push({el,bx:1,drv:driver(el,kOf(el))})});
   document.querySelectorAll(TY).forEach(el=>{if(el.closest(SKIP))return;for(let a=el.parentElement;a;a=a.parentElement)if(seen.has(a))return;seen.add(el);
-    const u=typeify(el);if(!u.length)return;E.push({el,u,n:-1,inb:!!el.closest('.bx'),drv:driver(el,kOf(el))})});
+    const u=typeify(el);if(!u.length)return;E.push({el,u,n:-1,inb:!!el.closest('.bx'),stg:!!el.closest('.stage'),drv:driver(el,kOf(el))})});
   document.querySelectorAll(RV).forEach(el=>{if(el.closest('.bar,header,.stage'))return;el.classList.add('rv');E.push({el,rv:1,drv:driver(el,kOf(el))})});
   document.querySelectorAll('.cnt').forEach(el=>{if(el.closest('.bar'))return;E.push({el,num:1,from:+el.dataset.from,to:+el.dataset.to,d:+(el.dataset.d||0),time:!!el.dataset.time,drv:driver(el,0)})});
 }
@@ -735,7 +735,10 @@ const tick=now=>{
   const raw=E.map(e=>e.drv(now));// só leitura primeiro, depois só escrita
   E.forEach((e,i)=>{const r=raw[i];if(Math.abs(r-(e.r??-1))<.001)return;e.r=r;const st=e.el.style;
     if(e.bx){st.setProperty('--b',cl(r/.45).toFixed(3));st.setProperty('--f',ease(cl((r-.3)/.6)).toFixed(3));st.setProperty('--t',ease(r).toFixed(3))}
-    else if(e.u){const tp=e.inb?cl((r-.3)/.7):r;typeTo(e,tp);st.setProperty('--t',tp.toFixed(3))}
+    else if(e.u){const tp=e.inb?cl((r-.15)/.6):r;
+      // fora das cenas presas: entrou na tela, o bloco inteiro surge do desfoque em cascata (sem esperar a rolagem)
+      if(!e.stg){if(tp>0&&!e.on){e.on=1;e.u.forEach((w,i)=>{w.style.transitionDelay=Math.min(i*18,450)+'ms';w.classList.add('v')})}}
+      else typeTo(e,tp);st.setProperty('--t',tp.toFixed(3))}
     else if(e.rv)st.setProperty('--t',ease(r).toFixed(3));
     else if(e.num){const v=e.from+(e.to-e.from)*ease(r);e.el.textContent=fmt(e,e.d?v:Math.round(v))}})};
 
@@ -770,7 +773,7 @@ try{if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches)win
 // um laço só: atualiza quando a página rola, muda de tamanho, no relógio de entrada ou com a legenda digitando
 let dirty=true;addEventListener('scroll',()=>dirty=true,{passive:true});addEventListener('resize',()=>dirty=true);
 const loop=now=>{if(dirty||now-t0<4000){dirty=false;PINS.forEach(f=>f());tick(now)}
-  if(capA){const t=cl((now-capA.s)/650);typeTo(capA,t);if(t>=1)capA=null}requestAnimationFrame(loop)};
+  if(capA){const t=cl((now-capA.s)/350);typeTo(capA,t);if(t>=1)capA=null}requestAnimationFrame(loop)};
 requestAnimationFrame(loop);
 // barra fixa no celular depois do topo
 const bar=document.getElementById('bar');
