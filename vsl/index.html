@@ -28,7 +28,7 @@ body{min-height:100dvh;display:grid;grid-template-rows:auto 1fr;background:var(-
 main{display:grid;place-items:safe center;padding:clamp(12px,2.5dvh,24px) 14px max(16px,env(safe-area-inset-bottom));container-type:size}
 .wrap{width:min(100%,400px)}
 @supports (width:1cqh){.wrap{width:min(100%,400px,48cqh)}}
-h1{font:800 clamp(17px,4.8vw,21px)/1.25 Manrope,Inter,sans-serif;letter-spacing:-.01em;margin:0 auto 12px;max-width:26ch}
+h1{font:800 clamp(17px,4.8vw,21px)/1.25 Manrope,Inter,sans-serif;letter-spacing:-.01em;margin:0 auto 12px;max-width:34ch;text-wrap:balance}
 h1 em{font-style:normal;color:var(--g)}
 /* player */
 .pl{position:relative;width:100%;aspect-ratio:9/16;background:#000;overflow:hidden;border-radius:6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -69,7 +69,7 @@ h1 em{font-style:normal;color:var(--g)}
 <header class="urg" role="alert"><p>ESSE VÍDEO SAI DO AR HOJE, <time id="hoje"></time></p></header>
 <main>
   <div class="wrap">
-    <h1>Você usa só 10% do Claude. <em>Neste vídeo eu mostro como fazer ele trabalhar sozinho pro seu negócio.</em></h1>
+    <h1>Você usa só 10% do Claude. <em>Veja como fazer ele trabalhar sozinho pro seu negócio.</em></h1>
     <div class="pl" id="pl" aria-label="Vídeo principal">
       <video id="v" src="video/vsl.mp4" poster="video/capa.jpg" playsinline webkit-playsinline preload="auto" muted autoplay></video>
       <div class="ph" id="ph">Vídeo em edição. Já já ele entra aqui.</div>
@@ -113,7 +113,14 @@ v.addEventListener('loadedmetadata',()=>{
 },{once:true});
 v.addEventListener('error',()=>{$('ph').classList.add('on');show(null)});
 
-function tocar(){v.muted=false;mode='play';show(null);v.play();fb('VSLPlay')}
+// som: tira o mudo de todas as formas (iOS/WebView do Instagram) e confere se pegou
+function tocar(){
+  v.defaultMuted=false;v.removeAttribute('muted');v.muted=false;v.volume=1;mode='play';show(null);
+  const p=v.play();
+  if(p)p.catch(()=>{mode='muted';show('big')});
+  setTimeout(()=>{if(v.muted||v.paused){mode='muted';show(v.paused?'big':'snd')}},800);
+  fb('VSLPlay');
+}
 $('cont').onclick=e=>{e.stopPropagation();tocar()};
 $('ini').onclick=e=>{e.stopPropagation();v.currentTime=0;tocar()};
 pl.addEventListener('click',()=>{
