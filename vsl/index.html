@@ -144,8 +144,39 @@ v.addEventListener('ended',()=>{localStorage.removeItem(K+'t');liberar(true);sho
 
 // clique no checkout + repassa UTMs da página
 const a=cta.querySelector('a');
-a.addEventListener('click',()=>fb('CliqueComprar',{value:297,currency:'BRL'}));
+a.addEventListener('click',()=>{sessionStorage.setItem(BR+'ok','1');fb('CliqueComprar',{value:297,currency:'BRL'})});
 const q=location.search.slice(1);if(q)a.href+=(a.href.includes('?')?'&':'?')+q;
+
+// ===== recuperação de saída =====
+// Depois de 60 s assistidos com som, apertar Voltar (ou tirar o mouse da janela no computador)
+// leva para a landing com o preço. Só 1 vez por aba; clicar no checkout desarma.
+const BR='cmia_br_', DEST='https://claudemasteria.com/', MIN_SEG=60;
+let visto=+sessionStorage.getItem(BR+'s')||0, ult=null;
+const parou=()=>{ult=null};
+['pause','seeking','waiting'].forEach(e=>v.addEventListener(e,parou));
+v.addEventListener('timeupdate',()=>{
+  if(mode!=='play'||v.paused||v.muted){ult=null;return}
+  const d=v.currentTime-(ult??v.currentTime);ult=v.currentTime;
+  if(d>0&&d<1.5){visto+=d;sessionStorage.setItem(BR+'s',visto|0)}
+});
+const usado=()=>sessionStorage.getItem(BR+'ok')||sessionStorage.getItem(BR+'foi');
+const elegivel=()=>visto>=MIN_SEG&&!usado();
+function sair(gatilho){
+  sessionStorage.setItem(BR+'foi','1');
+  const u=new URL(DEST);
+  for(const [k,val] of new URLSearchParams(location.search))if(/^(utm_.+|fbclid|gclid)$/.test(k))u.searchParams.set(k,val);
+  u.searchParams.set('br_trigger',gatilho);
+  fb('VSLSaida',{gatilho});
+  location.replace(u.toString());
+}
+// Voltar: a entrada extra no histórico só é criada num gesto real (exigência do WebKit)
+let armado=false;
+function armar(){if(armado||usado())return;armado=true;history.pushState({br:1},'',location.href)}
+['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,armar,{once:true,capture:true,passive:true}));
+addEventListener('popstate',()=>{if(!armado)return;if(elegivel())sair('back');else{armado=false;history.back()}});
+// mouse saindo pela borda da janela (só em aparelho com mouse)
+if(matchMedia('(hover:hover) and (pointer:fine)').matches)
+  document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&elegivel())sair('mouse')});
 </script>
 </body>
 </html>

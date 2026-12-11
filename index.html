@@ -410,7 +410,7 @@ section.pin,#pratica{padding:0}
 <section class="hero">
   <div class="w">
     <div>
-      <h1>Você paga a folha. <span class="g">O Claude faz o trabalho repetido.</span></h1>
+      <h1 id="titulo">Você paga a folha. <span class="g">O Claude faz o trabalho repetido.</span></h1>
       <p class="lead">O Claude faz relatório, follow-up e WhatsApp no horário certo. Eu te mostro como montar isso, sem programar.</p>
       <div class="cta">
         <a class="btn" href="#oferta">Quero Escalar com o Claude Code</a>
@@ -781,6 +781,10 @@ setTimeout(()=>fb('Engajado30s'),30000);
 // repassa UTMs da página para o checkout
 const q=location.search.slice(1);
 if(q)document.querySelectorAll('a[href^="https://pay.kiwify"]').forEach(a=>a.href+=(a.href.includes('?')?'&':'?')+q);
+</script>
+<script>
+// veio da recuperação de saída da VSL (br_trigger=back|mouse): título falando com quem saiu do vídeo
+if(new URLSearchParams(location.search).has('br_trigger'))document.getElementById('titulo').innerHTML='Você saiu do vídeo <span class="g">antes da parte que muda tudo.</span>';
 </script>
 </body>
 </html>
